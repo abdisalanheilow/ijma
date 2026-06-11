@@ -122,3 +122,4 @@ Route::get('lang/{locale}', function ($locale) {
 })->name('lang.switch');
 
 require __DIR__ . '/auth.php';
+

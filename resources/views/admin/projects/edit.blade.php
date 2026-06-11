@@ -53,15 +53,31 @@
         <div class="lg:col-span-2 bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="w-full md:w-1/4">
                 <label class="block text-sm font-black text-slate-700 uppercase tracking-widest mb-4">{{ $isRTL ? 'لون التمييز (للدائرة)' : 'Brand Color (Circle)' }}</label>
-                <select name="wheel_color" class="w-full px-5 py-4 bg-slate-50 border-none rounded-2xl font-bold outline-none">
-                    <option value="border-t-green-600 text-[#16A34A]" {{ ($meta['color'] ?? '') == 'border-t-green-600 text-[#16A34A]' ? 'selected' : '' }}>{{ $isRTL ? 'أخضر' : 'Green' }}</option>
-                    <option value="border-t-blue-600 text-[#2563EB]" {{ ($meta['color'] ?? '') == 'border-t-blue-600 text-[#2563EB]' ? 'selected' : '' }}>{{ $isRTL ? 'أزرق' : 'Blue' }}</option>
-                    <option value="border-t-red-500 text-[#EF4444]" {{ ($meta['color'] ?? '') == 'border-t-red-500 text-[#EF4444]' ? 'selected' : '' }}>{{ $isRTL ? 'أحمر' : 'Red' }}</option>
-                    <option value="border-t-yellow-500 text-[#F59E0B]" {{ ($meta['color'] ?? '') == 'border-t-yellow-500 text-[#F59E0B]' ? 'selected' : '' }}>{{ $isRTL ? 'أصفر' : 'Yellow' }}</option>
-                    <option value="border-t-purple-600 text-[#9333EA]" {{ ($meta['color'] ?? '') == 'border-t-purple-600 text-[#9333EA]' ? 'selected' : '' }}>{{ $isRTL ? 'بنفسجي' : 'Purple' }}</option>
-                    <option value="border-t-orange-500 text-[#F97316]" {{ ($meta['color'] ?? '') == 'border-t-orange-500 text-[#F97316]' ? 'selected' : '' }}>{{ $isRTL ? 'برتقالي' : 'Orange' }}</option>
-                    <option value="border-t-teal-500 text-[#14B8A6]" {{ ($meta['color'] ?? '') == 'border-t-teal-500 text-[#14B8A6]' ? 'selected' : '' }}>{{ $isRTL ? 'تركوازي' : 'Teal' }}</option>
-                </select>
+                @php
+                $colorOptions = [
+                    ['value' => 'border-t-green-600',  'hex' => '#16A34A', 'label' => $isRTL ? 'أخضر'    : 'Green'],
+                    ['value' => 'border-t-blue-600',   'hex' => '#2563EB', 'label' => $isRTL ? 'أزرق'    : 'Blue'],
+                    ['value' => 'border-t-red-500',    'hex' => '#EF4444', 'label' => $isRTL ? 'أحمر'    : 'Red'],
+                    ['value' => 'border-t-yellow-500', 'hex' => '#F59E0B', 'label' => $isRTL ? 'أصفر'    : 'Yellow'],
+                    ['value' => 'border-t-purple-600', 'hex' => '#9333EA', 'label' => $isRTL ? 'بنفسجي'  : 'Purple'],
+                    ['value' => 'border-t-orange-500', 'hex' => '#F97316', 'label' => $isRTL ? 'برتقالي' : 'Orange'],
+                    ['value' => 'border-t-teal-500',   'hex' => '#14B8A6', 'label' => $isRTL ? 'تركوازي' : 'Teal'],
+                ];
+                $metaColor = is_array($meta) ? ($meta['color'] ?? '') : '';
+                // support old values that had the text class appended
+                $metaColor = explode(' ', $metaColor)[0];
+                $selectedColor = old('wheel_color', $metaColor ?: 'border-t-green-600');
+                @endphp
+                <div class="flex flex-wrap gap-3">
+                    @foreach($colorOptions as $color)
+                    <label class="cursor-pointer" title="{{ $color['label'] }}">
+                        <input type="radio" name="wheel_color" value="{{ $color['value'] }}"
+                               {{ $selectedColor === $color['value'] ? 'checked' : '' }} class="sr-only peer">
+                        <div class="w-10 h-10 rounded-full border-[3px] border-transparent peer-checked:border-slate-700 peer-checked:scale-110 transition-all duration-200 shadow-md hover:scale-105 hover:shadow-lg"
+                             style="background-color: {{ $color['hex'] }}"></div>
+                    </label>
+                    @endforeach
+                </div>
             </div>
             <div class="w-full md:w-1/2 flex items-center gap-6">
                 @if($project->image)

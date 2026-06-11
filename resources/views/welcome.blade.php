@@ -258,9 +258,9 @@
                                 {isRTL ? 'مشاريع الإجماع' : 'Ijmaa Projects'}
                             </h2>
                             <p className="text-slate-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-                                {isRTL 
-                                    ? 'سبعة مسارات رئيسية تتكامل فيها جهودنا لبناء حياة أفضل ومستقبل مشرق للمجتمعات المحتاجة.' 
-                                    : 'Seven main tracks where our efforts integrate to build a better life and bright future for communities in need.'}
+                                {isRTL
+                                    ? `${projects.length} مسارات رئيسية تتكامل فيها جهودنا لبناء حياة أفضل ومستقبل مشرق للمجتمعات المحتاجة.`
+                                    : `${projects.length} main tracks where our efforts integrate to build a better life and bright future for communities in need.`}
                             </p>
                         </div>
 
@@ -279,24 +279,21 @@
                                 <h3 className="text-2xl font-black text-[#0F172A] text-center leading-tight">{isRTL ? 'مشاريع الإجماع' : 'IJMAA PROJECTS'}</h3>
                             </div>
                             <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-20">
-                                <div className="w-[90%] h-0.5 bg-slate-400 absolute rotate-0"></div>
-                                <div className="w-[90%] h-0.5 bg-slate-400 absolute rotate-45"></div>
-                                <div className="w-[90%] h-0.5 bg-slate-400 absolute -rotate-45"></div>
-                                <div className="w-[90%] h-0.5 bg-slate-400 absolute rotate-90"></div>
+                                {Array.from({ length: Math.ceil(projects.length / 2) }, (_, i) => {
+                                    const spokeStyle = { transform: `rotate(${(180 / projects.length) * i}deg)` };
+                                    return <div key={i} className="w-[90%] h-0.5 bg-slate-400 absolute" style={spokeStyle}></div>;
+                                })}
                             </div>
-                            {[
-                                { pos: 'top-[2%] left-1/2 -translate-x-1/2' },
-                                { pos: 'top-[18%] right-[5%]' },
-                                { pos: 'bottom-[35%] -right-[2%]' },
-                                { pos: 'bottom-[5%] right-[20%]' },
-                                { pos: 'bottom-[5%] left-[20%]' },
-                                { pos: 'bottom-[35%] -left-[2%]' },
-                                { pos: 'top-[18%] left-[5%]' },
-                            ].map((pos, idx) => {
-                                const proj = projects[idx] || { title_ar: 'مشروع', title_en: 'Project', meta_data: '{"color": "border-t-green-600"}' };
+                            {projects.map((proj, idx) => {
+                                const n = projects.length;
+                                const angle = -Math.PI / 2 + (2 * Math.PI * idx / n);
+                                const leftPct = 50 + 34.67 * Math.cos(angle) - 14.65;
+                                const topPct = 50 + 37.14 * Math.sin(angle) - 7;
                                 const meta = JSON.parse(proj.meta_data || '{}');
+                                const nodeStyle = { left: `${leftPct}%`, top: `${topPct}%` };
                                 return (
-                                    <div key={idx} className={`absolute ${pos.pos} w-[220px] bg-white rounded-3xl p-5 shadow-xl border border-slate-100 flex flex-col items-center justify-center text-center z-10 hover:scale-110 transition-transform duration-300 border-t-[8px] ${meta.color || 'border-t-green-600'}`}>
+                                    <div key={idx} className={`absolute w-[220px] bg-white rounded-3xl p-5 shadow-xl border border-slate-100 flex flex-col items-center justify-center text-center z-10 hover:scale-110 transition-transform duration-300 border-t-[8px] ${meta.color || 'border-t-green-600'}`}
+                                        style={nodeStyle}>
                                         <h3 className="font-extrabold text-[#0F172A] text-[16px] leading-snug">{isRTL ? proj.title_ar : proj.title_en}</h3>
                                     </div>
                                 );
