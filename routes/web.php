@@ -13,30 +13,33 @@ use App\Http\Controllers\Frontend\ProjectController;
 
 Route::get('/', function () {
     return view('welcome', [
-        'sliders' => Slider::all(),
-        'projects' => Project::all(),
-        'newsList' => News::orderBy('created_at', 'desc')->get(),
-        'reports' => Report::all(),
-        'reaches' => Reach::all(),
-        'partners' => Partner::all(),
-        'settings' => Setting::pluck('value', 'key')->toArray(),
+        'sliders'     => Slider::all(),
+        'projects'    => Project::all(),
+        'navProjects' => Project::all(),
+        'newsList'    => News::orderBy('created_at', 'desc')->get(),
+        'reports'     => Report::all(),
+        'reaches'     => Reach::all(),
+        'partners'    => Partner::all(),
+        'settings'    => Setting::pluck('value', 'key')->toArray(),
     ]);
 });
 
 Route::get('/about', function () {
     return view('pages.about', [
-        'projects' => Project::all(),
-        'reaches' => Reach::all(),
-        'partners' => Partner::all(),
+        'projects'    => Project::all(),
+        'navProjects' => Project::all(),
+        'reaches'     => Reach::all(),
+        'partners'    => Partner::all(),
         'team_members' => \App\Models\TeamMember::orderBy('order_column')->get(),
-        'settings' => Setting::pluck('value', 'key')->toArray(),
+        'settings'    => Setting::pluck('value', 'key')->toArray(),
     ]);
 })->name('about');
 
 Route::get('/news', function () {
     return view('pages.news', [
-        'newsList' => News::orderBy('created_at', 'desc')->get(),
-        'settings' => Setting::pluck('value', 'key')->toArray(),
+        'newsList'    => News::orderBy('created_at', 'desc')->get(),
+        'navProjects' => Project::all(),
+        'settings'    => Setting::pluck('value', 'key')->toArray(),
     ]);
 })->name('news');
 
@@ -44,16 +47,18 @@ Route::get('/news/{id}', function ($id) {
     $article = News::findOrFail($id);
     $related = News::where('id', '!=', $id)->orderBy('created_at', 'desc')->take(3)->get();
     return view('pages.news-single', [
-        'article' => $article,
-        'related' => $related,
-        'settings' => Setting::pluck('value', 'key')->toArray(),
+        'article'     => $article,
+        'related'     => $related,
+        'navProjects' => Project::all(),
+        'settings'    => Setting::pluck('value', 'key')->toArray(),
     ]);
 })->name('news.show');
 
 Route::get('/projects', function () {
     return view('pages.projects', [
-        'projects' => Project::all(),
-        'settings' => Setting::pluck('value', 'key')->toArray(),
+        'projects'    => Project::all(),
+        'navProjects' => Project::all(),
+        'settings'    => Setting::pluck('value', 'key')->toArray(),
     ]);
 })->name('projects');
 
@@ -61,8 +66,9 @@ Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projec
 
 Route::get('/reports', function () {
     return view('pages.reports', [
-        'reports' => Report::all(),
-        'settings' => Setting::pluck('value', 'key')->toArray(),
+        'reports'     => Report::all(),
+        'navProjects' => Project::all(),
+        'settings'    => Setting::pluck('value', 'key')->toArray(),
     ]);
 })->name('reports');
 
@@ -72,14 +78,16 @@ Route::get('/gallery', function () {
     })->toArray();
 
     return view('pages.gallery', [
-        'images' => $images,
-        'settings' => Setting::pluck('value', 'key')->toArray(),
+        'images'      => $images,
+        'navProjects' => Project::all(),
+        'settings'    => Setting::pluck('value', 'key')->toArray(),
     ]);
 })->name('gallery');
 
 Route::get('/contact', function () {
     return view('pages.contact', [
-    'settings' => Setting::pluck('value', 'key')->toArray(),
+        'navProjects' => Project::all(),
+        'settings'    => Setting::pluck('value', 'key')->toArray(),
     ]);
 })->name('contact');
 

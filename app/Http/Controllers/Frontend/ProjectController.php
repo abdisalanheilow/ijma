@@ -13,6 +13,7 @@ class ProjectController extends Controller
         $project = Project::where('slug', $slug)->firstOrFail();
         $settings = \App\Models\Setting::pluck('value', 'key')->toArray();
         
-        return view('pages.project-detail', compact('project', 'settings'));
+        $navProjects = Project::all();
+        return view('pages.project-detail', compact('project', 'settings', 'navProjects'));
     }
 }
