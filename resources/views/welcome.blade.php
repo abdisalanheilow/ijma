@@ -4,16 +4,7 @@
 <div id="welcome-page"></div>
 
 @push('scripts')
-<script>
-    window.addEventListener('error', function(e) {
-        document.body.innerHTML += '<div style="padding: 50px; background: white; color: red; font-family: monospace; z-index: 999999; position: relative;"><h2>JavaScript Error:</h2><p>' + e.message + '</p><pre>' + (e.error ? e.error.stack : '') + '</pre></div>';
-    });
-    const oldError = console.error;
-    console.error = function(...args) {
-        document.body.innerHTML += '<div style="padding: 50px; background: white; color: darkred; font-family: monospace; z-index: 999999; position: relative;"><h2>Console Error:</h2><pre>' + Array.from(args).join(' ') + '</pre></div>';
-        oldError.apply(console, args);
-    };
-</script>
+
 @include('components.react-scripts')
 <script type="text/babel">
     // Pull shared components from window (defined in react-scripts.blade.php)
